@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Order</title>
+
+<style>
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #fff7f9;
+  padding: 30px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed #ddd;
+}
+
+.total-box {
+  margin-top: 20px;
+  padding-top: 15px;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 18px;
+}
+
+.final {
+  font-weight: bold;
+  font-size: 22px;
+  color: #e91e63;
+}
+
+.discount {
+  color: green;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #ff7a9c;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>🧾 Order Summary</h1>
+
+  <div id="order-list"></div>
+
+  <div class="total-box">
+    <div class="total-line">
+      <span>Total</span>
+      <span id="total"></span>
+    </div>
+
+    <div class="total-line discount">
+      <span>Discount</span>
+      <span id="discount"></span>
+    </div>
+
+    <div class="total-line final">
+      <span>Final Price</span>
+      <span id="final"></span>
+    </div>
+  </div>
+
+  <button onclick="alert('Order Placed!')">Confirm Order</button>
+ 
+</div>
+</div>
+
+<script>
+const bases = [
+  { name: "Round Cake", price: 499 },
+  { name: "Square Cake", price: 549 },
+  { name: "Heart Cake", price: 599 },
+  { name: "Number Cake", price: 699 },
+  { name: "Alphabet Cake", price: 649 },
+  { name: "Crown Cake", price: 799 }
+];
+
+const flavours = [
+  { name: "Chocolate", price: 150 },
+  { name: "Strawberry", price: 160 },
+  { name: "Red Velvet", price: 180 },
+  { name: "Mango", price: 165 },
+  { name: "Blueberry", price: 170 },
+  { name: "Dark Chocolate", price: 190 },
+  { name: "Butterscotch", price: 155 },
+  { name: "Black Forest", price: 185 }
+];
+
+const frostings = [
+  { name: "Chocolate", price: 120 },
+  { name: "Vanilla", price: 90 },
+  { name: "Butterscotch", price: 100 },
+  { name: "Pista", price: 140 },
+  { name: "Dark Chocolate", price: 130 },
+  { name: "White Chocolate", price: 130 },
+  { name: "Red Velvet", price: 150 },
+  { name: "Fondant Icing", price: 170 }
+];
+
+const toppings = [
+  { name: "Sprinkles", price: 40 },
+  { name: "Flowers", price: 80 },
+  { name: "Fruits", price: 100 },
+  { name: "Gold Leaf", price: 200 },
+  { name: "Mixed Berries", price: 120 },
+  { name: "Choco Chips", price: 60 },
+  { name: "Mint Leaf", price: 30 },
+  { name: "Macarons", price: 180 }
+];
+
+let selected = JSON.parse(localStorage.getItem("orderData")) || {};
+
+let total = 0;
+let html = "";
+
+
+if (selected.base !== null) {
+  let item = bases[selected.base];
+  html += `<div class="item"><span>${item.name}</span><span>₹${item.price}</span></div>`;
+  total += item.price;
+}
+
+
+if (selected.flavour !== null) {
+  let item = flavours[selected.flavour];
+  html += `<div class="item"><span>${item.name}</span><span>₹${item.price}</span></div>`;
+  total += item.price;
+}
+
+
+if (selected.frosting !== null) {
+  let item = frostings[selected.frosting];
+  html += `<div class="item"><span>${item.name}</span><span>₹${item.price}</span></div>`;
+  total += item.price;
+}
+
+
+if (selected.toppings) {
+  selected.toppings.forEach(i => {
+    let item = toppings[i];
+    html += `<div class="item"><span>${item.name}</span><span>₹${item.price}</span></div>`;
+    total += item.price;
+  });
+}
+
+document.getElementById("order-list").innerHTML = html;
+
+
+let discount = 0;
+
+if (total >= 600) {
+  discount = total * 0.20;
+} else if (total >= 500) {
+  discount = total * 0.10;
+}
+
+let final = total - discount;
+
+
+document.getElementById("total").innerText = "₹ " + total;
+document.getElementById("discount").innerText = "- ₹ " + discount;
+document.getElementById("final").innerText = "₹ " + final;
+
+document.getElementById("confirmOrder").addEventListener("click", function () {
+  alert("Order Placed! 🎉");
+  
+});
+
+</script>
+
+</body>
+</html>

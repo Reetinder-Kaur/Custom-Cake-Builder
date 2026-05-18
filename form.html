@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enter Details</title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Enter Your Details</h2>
+
+  <form id="user-form">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <textarea id="address" placeholder="Address" required></textarea>
+
+    <label>Payment Method:</label>
+    <select id="payment" required>
+      <option value="">Select</option>
+      <option value="cod">Cash on Delivery</option>
+      <option value="upi">UPI</option>
+      <option value="card">Card</option>
+    </select>
+
+    <button type="submit">Continue</button>
+  </form>
+</div>
+
+<script>
+document.getElementById("user-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const userDetails = {
+    name: document.getElementById("name").value,
+    phone: document.getElementById("phone").value,
+    address: document.getElementById("address").value,
+    payment: document.getElementById("payment").value
+  };
+
+  localStorage.setItem("userDetails", JSON.stringify(userDetails));//save details
+  window.location.href = "order.html";
+});
+</script>
+
+</body>
+</html>

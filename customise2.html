@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customise Your Cake</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+
+      </ul>
+    </div>
+    <div id="cart-bar">
+  <div class="cart-left">
+    🛒 <span id="cart-count">0</span> items | ₹ <span id="cart-total">0</span>
+  </div>
+  <button id="place-order">Place Order</button>
+</div>
+    <div class="footer-col contact-info">
+      <h4>Contact Us</h4>
+      <p>📍 12, Baker Street, City Centre</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉️ hello@cakesandcrumbs.in</p>
+      <p>🕐 Mon–Sun: 9am – 9pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Cakes & Crumbs. Made with 🩷 All Rights Reserved.</p>
+  </div>
+</footer>
+<script>
+
+const basePrices = [499, 549, 599, 699, 649, 799];
+const flavourPrices = [150, 160, 180, 165, 170, 190, 155, 185];
+const frostingPrices = [120, 90, 100, 140, 130, 130, 150, 170];
+const toppingPrices = [40, 80, 100, 200, 120, 60, 30, 180];
+
+
+const baseCards = document.querySelectorAll("#customise .grid-3 .item-card");
+const allGrid4 = document.querySelectorAll("#customise .grid-4");
+
+
+const flavourCards = allGrid4[0].querySelectorAll(".item-card");
+const frostingCards = allGrid4[1].querySelectorAll(".item-card");
+const toppingCards = allGrid4[2].querySelectorAll(".item-card");
+
+let selected = {
+  base: null,
+  flavour: null,
+  frosting: null,
+  toppings: []
+};
+
+function updateCart() {
+  let total = 0;
+  let count = 0;
+
+  if (selected.base !== null) {
+    total =total+ basePrices[selected.base];
+    count++;
+  }
+
+  if (selected.flavour !== null) {
+    total = total+ flavourPrices[selected.flavour];
+    count++;
+  }
+
+  if (selected.frosting !== null) {
+    total += frostingPrices[selected.frosting];
+    count++;
+  }
+
+  selected.toppings.forEach(i => {
+    total += toppingPrices[i];
+    count++;
+  });
+
+  document.getElementById("cart-total").innerText = total;
+  document.getElementById("cart-count").innerText = count;
+}
+
+
+baseCards.forEach((card, index) => {
+  card.addEventListener("click", () => {
+    selected.base = index;
+    updateCart();
+  });
+});
+
+
+flavourCards.forEach((card, index) => {
+  card.addEventListener("click", () => {
+    selected.flavour = index;
+    updateCart();
+  });
+});
+
+
+frostingCards.forEach((card, index) => {
+  card.addEventListener("click", () => {
+    selected.frosting = index;
+    updateCart();
+  });
+});
+
+
+toppingCards.forEach((card, index) => {
+  card.addEventListener("click", () => {
+
+    if (selected.toppings.includes(index)) {
+      selected.toppings = selected.toppings.filter(i => i !== index);
+    } else {
+      selected.toppings.push(index);
+    }
+
+    updateCart();
+  });
+});
+
+const toppingInputs = document.querySelectorAll('input[name="topping"]');
+
+toppingInputs.forEach((input, index) => {
+  input.addEventListener("change", function () {
+
+    let pos = selected.toppings.indexOf(index);
+
+if (this.checked) {
+  selected.toppings.push(index);
+} else {
+  selected.toppings.splice(pos, 1);
+}
+    updateCart();
+  });
+});
+
+
+document.getElementById("place-order").addEventListener("click", () => {
+  localStorage.setItem("orderData", JSON.stringify(selected));
+  window.location.href = "form.html";
+});
+
+</script>
+</body>
+</html>
